@@ -1,1 +1,8 @@
-fit_overlay_conf=conf-imx95-phyflex-phyvip-it6263-hdmi.dtbo
+# HDMI (IT6263), the Neo ISP and the two VM-017 for the module detection demo
+# (demo-product-detection): b/w on CSI1, colour on CSI2, as on the i.MX8MP
+# phyVIP. The Neo ISP overlay enables neoisp0, which libcamera needs for the
+# demo's ISP path. The Libra RDK camera overlays are used: they only touch
+# lpi2c3/lpi2c2, mipi_csi0/1, the pixel formatters and the ISI, none of the
+# RDK GPIO expanders that the phyVIP lacks. Multiple overlays are separated
+# by "#".
+fit_overlay_conf=conf-imx95-phyflex-phyvip-it6263-hdmi.dtbo#conf-imx95-phyflex-libra-rdk-neoisp.dtbo#conf-imx95-phyflex-libra-rdk-vm017-csi1.dtbo#conf-imx95-phyflex-libra-rdk-vm017-csi2.dtbo

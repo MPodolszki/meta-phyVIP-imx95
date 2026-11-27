@@ -88,6 +88,25 @@
 # obtained.
 # ---------------------------------------------------------------------------
 
+# ---------------------------------------------------------------------------
+# Kernel 6.18.20-2.0.0-phy7 (BSP-Yocto-NXP-i.MX95-PD26.1.0): graphics patches
+#
+# Both graphics patches had to be ported -- NXP reworked the code they touch:
+#
+# 0001-drm-imx95-ldb-relax-pixel-clock-tolerance.patch: LF-17814-2 rewrote
+# imx95_ldb_bridge_mode_valid() to round the LDB PLL rate instead of clk_di,
+# which may already cover the original failure. HDMI is needed for the module
+# detection demo, so the port keeps the behaviour verified on the phyVIP
+# (no clock check for DETECT+EDID bridges such as the IT6263) instead of
+# relying on that.
+#
+# 0001-drm-imx-dpu95-do-not-treat-fd-0-as-a-dmabuf-in-the-b.patch: MGS-8783-1
+# now fails the whole blit when a plane fd is no dmabuf. libg2d fills unused
+# plane slots with non-descriptors, so that would turn the old log flood into
+# failing G2D blits -- the demo's picture goes through G2D. The port treats
+# such a plane as unused, as 6.18.2 + patch did.
+# ---------------------------------------------------------------------------
+
 # Search paths are harmless for other machines; only SRC_URI below is guarded.
 FILESEXTRAPATHS:prepend := "${THISDIR}/linux-phytec-imx:${THISDIR}/linux-phytec-imx-hdmi:${THISDIR}/linux-phytec-imx-phyvip:"
 
